@@ -124,9 +124,8 @@ a.reel{display:block;text-decoration:none;color:#fff}
  opacity:calc(1 - var(--a) * .38);z-index:calc(10 - var(--a));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s,box-shadow .9s;
  filter:saturate(calc(1 - var(--a) * .35)) brightness(calc(1 - var(--a) * .25));box-shadow:0 30px 60px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.07)}
 .cd.on{box-shadow:0 40px 80px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,210,31,.5),0 0 60px -10px rgba(255,210,31,.25)}
-.cd .im{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 3.4s linear}
-.cd.on .im{transform:scale(1.14)}
-.cd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 45%,rgba(0,0,0,.85))}
+.cd .im{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02);transition:transform 3.4s ease-out}
+.cd.on .im{transform:scale(1.06)}
 .cv-t{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;font:600 15px/1.3 "Inter Tight",sans-serif;opacity:0;transform:translateY(10px);transition:.6s .25s}
 .cd.on .cv-t{opacity:1;transform:none}
 .cv-n{position:absolute;top:14px;left:14px;z-index:1;font:600 12px "Inter Tight",sans-serif;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:var(--y)}
@@ -161,8 +160,21 @@ a.reel{display:block;text-decoration:none;color:#fff}
 .erc u{display:block;height:100%;background:var(--y);border-radius:3px}
 .demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .dc{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:22px;padding:24px}
-.dc .gen{margin-top:20px}.dc .glab{margin:0 0 8px}.dc .glab b{color:var(--ink);font:600 20px "Inter Tight",sans-serif}
-.dc .ages{margin-top:24px}.dc .age i{height:96px}
+.demo{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.dh{margin:26px 0 12px;font:500 12.5px Inter,sans-serif;color:var(--soft);letter-spacing:.02em}
+.gx-b{display:flex;gap:4px;height:14px;border-radius:8px;overflow:hidden}
+.gx-b i{display:block;animation:grw 1.1s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.gx-b i:first-child{background:linear-gradient(90deg,#e9b800,var(--y))}.gx-b i:last-child{background:rgba(244,241,234,.55)}
+.gx-l{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--soft)}
+.gx-l span{display:flex;align-items:center;gap:8px}.gx-l b{color:var(--ink);font:600 18px "Inter Tight",sans-serif}
+.gx-l s{width:10px;height:10px;border-radius:3px}.gx-l .m{background:var(--y)}.gx-l .f{background:rgba(244,241,234,.55)}
+.hb{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hb li{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em;align-items:center;gap:14px;font-size:14px;color:var(--soft)}
+.hb i{height:10px;border-radius:6px;background:rgba(244,241,234,.06);overflow:hidden}
+.hb u{display:block;height:100%;width:var(--w);border-radius:6px;background:rgba(255,210,31,.45);animation:grw 1.1s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.hb li.top u{background:linear-gradient(90deg,#e9b800,var(--y))}
+.hb em{font-style:normal;text-align:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.hb li.top span{color:var(--ink)}
+@keyframes grw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:760px){.tot,.aud3{grid-template-columns:minmax(0,1fr)}.ph2{display:none}.pr{grid-template-columns:repeat(3,minmax(0,1fr));padding:18px}.pr .pn{grid-column:1/-1}.pr span[data-l]::before{content:attr(data-l);display:block;font:500 11.5px Inter,sans-serif;color:var(--soft);margin-bottom:4px}.erc{display:block}.erc i{display:none}.deck{height:min(108vw,440px)}}
 .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .ticker div{display:flex;gap:40px;width:max-content;animation:tk 60s linear infinite}
@@ -546,8 +558,8 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
  ${P.some(p => p.ages.length || (p.gf !== null && p.gm !== null)) ? `<div class="sub2"><h3>Auditoriyanın cins və yaş bölgüsü</h3><span>Hər platforma üzrə ayrıca</span></div>
  <div class="demo">${P.filter(p => p.ages.length || (p.gf !== null && p.gm !== null)).map(p => { const amax = Math.max(1, ...p.ages.map(a => a[1]));
   return `<article class="dc" style="--c:${p.c}"><div class="pn">${ICON[p.id]}<span>${esc(p.name)}</span></div>
-  ${p.gf !== null && p.gm !== null ? `<div class="gen"><div class="glab"><span><b>${pct(p.gf)}</b> qadın</span><span><b>${pct(p.gm)}</b> kişi</span></div><div class="gbar"><i style="flex:${p.gf}"></i><i style="flex:${p.gm}"></i></div></div>` : ""}
-  ${p.ages.length ? `<div class="ages">${p.ages.map(a => `<div class="age"><em>${Math.round(a[1])}%</em><i><b style="height:${(a[1]/amax*100).toFixed(0)}%"></b></i><span>${esc(a[0])}</span></div>`).join("")}</div>` : ""}
+  ${p.gf !== null && p.gm !== null ? `<h5 class="dh">Cins bölgüsü</h5><div class="gx"><div class="gx-b"><i style="flex:${p.gm}"></i><i style="flex:${p.gf}"></i></div><div class="gx-l"><span><s class="m"></s>Kişi <b>${pct(p.gm)}</b></span><span><s class="f"></s>Qadın <b>${pct(p.gf)}</b></span></div></div>` : ""}
+  ${p.ages.length ? `<h5 class="dh">Yaş bölgüsü</h5><ul class="hb">${p.ages.map(a => `<li class="${a[1] === amax ? "top" : ""}"><span>${esc(a[0])}</span><i><u style="--w:${(a[1]/amax*100).toFixed(1)}%"></u></i><em>${pct(a[1])}</em></li>`).join("")}</ul>` : ""}
  </article>`; }).join("")}</div>` : ""}
  <p class="note2">Engagement rate: bəyənmə, şərh və digər reaksiyaların baxış sayına nisbəti. Rəqəmlər platformaların rəsmi statistikasından hər cümə avtomatik yenilənir.</p>
 </div></section>
@@ -597,8 +609,7 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
 
 const STACK = V => `<div class="stk" aria-label="Son videolar"><div class="stk-top"><span class="live"></span>Bu həftənin videoları</div>
  <div class="deck">${V.map((v, k) => `<a class="cd" href="https://www.youtube.com/shorts/${encodeURIComponent(v[0])}" target="_blank" rel="noopener" data-k="${k}" aria-label="${esc(v[1])}">
-  <span class="im" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/oar2.jpg'),url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/hqdefault.jpg')"></span>
-  <span class="cv-t">${esc(v[1])}</span><span class="cv-n">0${k + 1}</span></a>`).join("")}</div>
+  <span class="im" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/hq720.jpg'),url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/hqdefault.jpg')"></span></a>`).join("")}</div>
  <div class="stk-bar">${V.map((v, k) => `<button type="button" data-k="${k}" aria-label="Video ${k + 1}"><i></i></button>`).join("")}</div></div>`;
 
 function startStack() {

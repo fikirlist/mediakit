@@ -681,7 +681,8 @@ async function downloadPDF(btn) {
     await loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js");
     const n = x => x === null || x === undefined ? "—" : String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     const el = document.createElement("div");
-    el.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;background:#fff;color:#111;font:13px/1.5 Inter,Arial,sans-serif;padding:48px 52px;box-sizing:border-box";
+    const wrap = document.createElement("div"); wrap.style.cssText = "position:fixed;left:-10000px;top:0;width:794px";
+    el.style.cssText = "width:794px;background:#fff;color:#111;font:13px/1.5 Inter,Arial,sans-serif;padding:48px 52px;box-sizing:border-box";
     el.innerHTML = `
      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:14px">
       <div style="width:150px;fill:#111">${WORDMARK}</div><div style="font-size:11px;color:#666;text-align:right">MEDIA KIT${d.upd ? "<br>" + esc(d.upd) : ""}</div></div>
@@ -699,9 +700,9 @@ async function downloadPDF(btn) {
      ${STATIC.formats.map((x, k) => `<div style="padding:7px 0;border-top:1px solid #eee"><b>0${k + 1} · ${esc(x[0])}</b><div style="color:#555">${esc(x[1])}</div></div>`).join("")}
      <div style="margin-top:24px;background:#111;color:#fff;border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;font-size:12.5px">
       <span>E-poçt: <b>${esc(d.email)}</b></span><span>Instagram: <b>@fikirlist</b></span><span>fikirlist.github.io/mediakit</span></div>`;
-    document.body.appendChild(el);
+    wrap.appendChild(el); document.body.appendChild(wrap);
     await html2pdf().set({ margin: 0, filename: "FikirList-Mediakit.pdf", image: { type: "jpeg", quality: 0.95 }, html2canvas: { scale: 2, backgroundColor: "#ffffff" }, jsPDF: { unit: "px", format: [794, 1123], orientation: "portrait", hotfixes: ["px_scaling"] } }).from(el).save();
-    el.remove();
+    wrap.remove();
   } catch (e) { try { window.print(); } catch (x) {} }
   btn.disabled = false; btn.innerHTML = old;
 }

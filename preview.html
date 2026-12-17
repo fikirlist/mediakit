@@ -355,6 +355,9 @@ footer::before{content:"";position:absolute;left:50%;top:0;transform:translateX(
 .offer{grid-column:span 2;padding:28px 26px;gap:10px}.offer:nth-child(n+4){grid-column:span 3}
 .offer ul{border-top:0;padding-top:6px}
 .offer li{align-items:center}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:0;background:none;border:0;color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer;border-bottom:1px solid var(--line2);padding-bottom:3px;transition:color .2s,border-color .2s}
+.dl svg{width:16px;height:16px}.dl small{font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.dl:hover{color:var(--y);border-color:var(--y)}
 .tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .topv{display:block;text-decoration:none;color:inherit;background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s,border-color .25s}
 .topv:hover{transform:translateY(-4px);border-color:var(--line2)}
@@ -557,6 +560,7 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
   <h1>Hər şeydən<br>bir fikir<em>.</em></h1>
   <p class="lede">${esc(D.bio || STATIC.bio)}</p>
   <div class="cta"><a class="btn pri" href="#contact">Əməkdaşlıq təklif edin</a><a class="btn" href="#stats">Rəqəmlərə baxın</a></div>
+  <button class="dl" id="dl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Mediakiti yüklə <small>PDF</small></button>
  </div>${STACK(LV)}</div>
 </div></header>
 
@@ -639,7 +643,7 @@ ${top.length ? `<section class="sec" id="top"><div class="wrap">
  <div class="fine"><span>© FikirList</span><span>${upd ? "Son yenilənmə: " + esc(upd) : ""}</span></div>
 </div></footer>`;
 
-  document.getElementById("pdf").addEventListener("click", () => { try { window.print(); } catch (e) {} });
+  ["pdf","dl"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", () => { try { window.print(); } catch (e) {} }); });
   const cm = document.getElementById("copyMail");
   cm.addEventListener("click", async () => { try { await navigator.clipboard.writeText(email); cm.textContent = "Kopyalandı ✓"; } catch (e) { cm.textContent = email; } setTimeout(() => { cm.textContent = "E-poçtu kopyala"; }, 2500); });
   countUp();

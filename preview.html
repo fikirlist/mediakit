@@ -368,6 +368,28 @@ footer::before{content:"";position:absolute;left:50%;top:0;transform:translateX(
 .topv .vw{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--soft)}
 .topv .vw b{font:700 20px "Inter Tight",sans-serif;color:var(--ink)}
 @media(max-width:900px){.offers{grid-template-columns:minmax(0,1fr)}.offer,.offer:nth-child(n+4){grid-column:auto}.tops{grid-template-columns:minmax(0,1fr)}.topv .im{aspect-ratio:16/10}}
+
+/* minimal cards + compact offers */
+.aud3{gap:12px}
+.ac{padding:20px 22px 18px;border-radius:18px}
+.ach{display:flex;justify-content:space-between;align-items:center}
+.ach .pn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.ach .pn svg{width:18px;height:18px;color:var(--c)}
+.ach em{font-style:normal;color:var(--mute);transition:color .2s}
+.ac:hover .ach em{color:var(--y)}
+.ac>b{margin:18px 0 0;font-size:clamp(34px,3.4vw,44px)}
+.ac .unit{margin:2px 0 16px;font-size:13px}
+.mini{display:flex;gap:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+.mini span{display:flex;flex-direction:column;gap:2px}
+.mini i{font-style:normal;font:600 15px "Inter Tight",sans-serif;color:var(--ink)}
+.offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.offer,.offer:nth-child(n+4){grid-column:auto;padding:22px 22px 24px;gap:8px;border-radius:18px}
+.onum{font:600 12px "Inter Tight",sans-serif;color:var(--y);letter-spacing:.08em}
+.offer h3{font-size:18px;line-height:1.25;margin:0}
+.offer p{font-size:14.5px;line-height:1.55}
+.offer-top{margin-bottom:28px}
+.tops{gap:12px}.topv .im{aspect-ratio:4/5}
+@media(max-width:900px){.offers{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -399,11 +421,14 @@ const STATIC = {
     ["Elm, texnologiya və trendlər","Hamının danışdığı mövzunun necə başladığını və sabahımıza necə təsir edəcəyini qısa və aydın danışırıq. Mürəkkəb mövzuları sadələşdirmədən, hər kəsin anlayacağı dildə izah edir, trendin səs-küyündən kənarda onun əsl mənasını göstəririk.","spark"]
   ],
   formats: [
-    ["Videoya brend inteqrasiyası","Brendiniz hekayənin içində, mövzuya uyğun və təbii şəkildə yer alır.",["Videoda brendin təbii qeydi","Təsvirdə və pinlənmiş şərhdə link","3 platformada eyni anda yayım"],"","insert"],
-    ["Məhsul yerləşdirmə","Məhsulunuz kadrda, hekayənin axarında görünür. Reklam bloku yox, səhnənin bir parçası.",["Kadrda vizual yerləşdirmə","Ssenariyə uyğun istifadə anı","Kinematik çəkiliş və montaj"],"","layers"],
-    ["Rubrika sponsorluğu","Biz Kimik?, Psixologiya kimi rubrikalarımızın tərəfdaşı olun.",["Hər epizodda brend qeydi","Rubrika boyu ardıcıl görünürlük","Sadiq auditoriya ilə uzunmüddətli əlaqə"],"","spark"],
-    ["Xüsusi kontent","Brendinizin tarixi, istehsalı və ya missiyası haqqında ayrıca qısa sənədli film.",["Araşdırma, ssenari və montaj bizdən","Arxiv və çəkiliş materialları","Yayımdan sonra nəticə hesabatı"],"","film"],
-    ["Ssenarinin formalaşdırılması","Brendinizin ideyasını FikirList dilində, izləyicini sona qədər saxlayan ssenariyə çeviririk.",["Mövzu araşdırması və fakt yoxlaması","Hook, struktur və final","Hazır ssenari, istəsəniz çəkiliş də"],"","mind"]
+    ["Videoya brend inteqrasiyası","Brendiniz hekayənin içində yer alır. Mövzuya uyğun gəldikdə, izləyicinin təbii qəbul edəcəyi şəkildə.","insert"],
+    ["Rubrika sponsorluğu və məhsul yerləşdirmə","Biz Kimik?, ESKİZ kimi rubrikalarımıza tərəfdaş olun və ya birlikdə yeni ortaq rubrika quraq. Məhsulunuz epizodun içində, səhnənin bir parçası kimi görünür.","spark"],
+    ["Xüsusi istək və ssenari","İdeyanızı bizimlə bölüşün. Brendinizə özəl mövzu tapır, ssenarisini yazır və onu FikirList dilində hekayəyə çeviririk.","mind"]
+  ],
+  topIG: [
+    ["Talış adı hardan gəlir? | Biz Kimik? 1. Bölüm",214000,"https://www.instagram.com/reel/DgURFXeAkXn/","ceGzq8QZ-l0"],
+    ["Mir Mövsüm Ağanın az bilinən hekayəsi",180000,"https://www.instagram.com/reel/DgUIxdDOHoK/","tWUONBTcYHc"],
+    ["Yeraz nə deməkdir? | Biz Kimik? 2. Bölüm",56300,"https://www.instagram.com/reel/DgmS685uVjY/","-TeO8dNBnAA"]
   ],
   steps: [
     ["Brief","Brendiniz, məqsədiniz və auditoriyanız haqqında qısa danışırıq."],
@@ -576,16 +601,10 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
 <section class="sec" id="platforms"><div class="wrap">
  <div class="head"><h2>Platformalar üzrə</h2></div>
  <div class="sub2"><h3>Auditoriyam</h3><span>İzləyici sayları</span></div>
- <div class="aud3">${P.map(p => { const topAge = p.ages.length ? p.ages.slice().sort((x,y) => y[1]-x[1])[0] : null;
-  const g = p.gf !== null && p.gm !== null ? (p.gm >= p.gf ? [p.gm,"kişi"] : [p.gf,"qadın"]) : null;
-  const rows = [p.er !== null ? `Engagement rate <b>${pct(p.er)}</b>` : "", p.avg !== null ? `Orta baxış <b>${fmt(p.avg)}</b>` : "",
-    p.views30d ? `Son 30 gün <b>${fmt(p.views30d)}</b> baxış` : (p.totalViews ? `Ümumi <b>${fmt(p.totalViews)}</b> baxış` : ""),
-    g ? `<b>${pct(g[0])}</b> ${g[1]}` : "", topAge ? `Əsas yaş qrupu <b>${esc(topAge[0])}</b>` : ""].filter(Boolean);
-  return `<a class="ac" style="--c:${p.c}" href="${esc(p.url)}" target="_blank" rel="noopener">
-  <div class="pn">${ICON[p.id]}<span>${esc(p.name)}<small>${esc(p.handle)}</small></span></div>
-  <b>${p.followers === null ? "—" : String(Math.round(p.followers)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009")}</b><div class="unit">${p.unit}${total && p.followers ? " · auditoriyanın " + Math.round(p.followers / total * 100) + "%" : ""}</div>
-  <ul class="chk">${rows.map(r => `<li><span>${r}</span></li>`).join("")}</ul>
-  <span class="pill">Profilə keç ↗</span></a>`; }).join("")}</div>
+ <div class="aud3">${P.map(p => `<a class="ac" style="--c:${p.c}" href="${esc(p.url)}" target="_blank" rel="noopener">
+  <div class="ach"><span class="pn">${ICON[p.id]}${esc(p.name)}</span><em>↗</em></div>
+  <b>${p.followers === null ? "—" : String(Math.round(p.followers)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u2009")}</b><div class="unit">${p.unit}</div>
+  <div class="mini">${[["ER", pct(p.er)], ["Orta baxış", fmt(p.avg)]].map(m => `<span>${m[0]}<i>${m[1]}</i></span>`).join("")}</div></a>`).join("")}</div>
 
  <div class="sub2"><h3>Son 30 günün performansı</h3><span>Orta baxış və engagement rate</span></div>
  <div class="perf"><div class="pr ph2"><span>Platforma</span><span>Baxış, 30 gün</span><span>Orta baxış</span><span>Engagement rate</span></div>
@@ -600,12 +619,11 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
  <p class="note2">Engagement rate: bəyənmə, şərh və digər reaksiyaların baxış sayına nisbəti. Rəqəmlər platformaların rəsmi statistikasından hər cümə avtomatik yenilənir.</p>
 </div></section>
 
-${top.length ? `<section class="sec" id="top"><div class="wrap">
- <div class="head"><div><h2>Ən çox izlənən videolar</h2><p class="sub">Auditoriyanın ən çox seçdiyi hekayələr</p></div></div>
- <div class="tops">${top.slice(0, 3).map((x, k) => { const id = (String(x.u || "").match(/(?:v=|shorts\/|youtu\.be\/)([\w-]{6,20})/) || [])[1];
-  return `<a class="topv" href="${esc(x.u || "#")}" target="_blank" rel="noopener"><span class="im"${id ? ` style="background-image:url('https://i.ytimg.com/vi/${id}/hq720.jpg'),url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')"` : ""}><span class="rk">#${k + 1}</span></span>
-  <span class="tx"><h3>${esc(x.t)}</h3><span class="vw"><b>${fmt(num(x.v))}</b>baxış · ${esc(x.p || "YouTube")}</span></span></a>`; }).join("")}</div>
-</div></section>` : ""}
+<section class="sec" id="top"><div class="wrap">
+ <div class="head"><div><h2>Ən çox izlənən videolar</h2><p class="sub">Instagram-da auditoriyanın ən çox seçdiyi hekayələr</p></div></div>
+ <div class="tops">${STATIC.topIG.map((x, k) => `<a class="topv" href="${esc(x[2])}" target="_blank" rel="noopener"><span class="im" style="background-image:url('https://i.ytimg.com/vi/${x[3]}/hq720.jpg'),url('https://i.ytimg.com/vi/${x[3]}/hqdefault.jpg')"><span class="rk">#${k + 1}</span></span>
+  <span class="tx"><h3>${esc(x[0])}</h3><span class="vw"><b>${fmt(x[1])}</b>baxış · Instagram</span></span></a>`).join("")}</div>
+</div></section>
 
 
 
@@ -621,8 +639,7 @@ ${top.length ? `<section class="sec" id="top"><div class="wrap">
   <div><p>Reklam kimi yox, izləyicinin sona qədər baxdığı hekayə kimi. Formatı birlikdə seçirik, qiymət layihənin həcminə görə fərdi müəyyən olunur.</p>
   <a class="btn pri" href="mailto:${esc(email)}?subject=${encodeURIComponent("Əməkdaşlıq təklifi — FikirList")}">Əməkdaşlıq təklif et</a></div>
  </div>
- <div class="offers">${STATIC.formats.map(x => `<article class="offer${x[3] ? " feat" : ""}">${x[3] ? `<span class="flag">${esc(x[3])}</span>` : ""}<span class="oic">${ICON[x[4]]}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><ul>${x[2].map(li => `<li>${esc(li)}</li>`).join("")}</ul></article>`).join("")}</div>
- <p class="principle">Brend hekayəyə yalnız mövzuya təbii uyğun gəldikdə daxil edilir. Faktları dəyişən və ya auditoriyanı yanıldan inteqrasiyalar qəbul edilmir. Bu, izləyicinin etibarını qoruyur və tərəfdaşın mesajını daha inandırıcı edir.</p>
+ <div class="offers">${STATIC.formats.map((x, k) => `<article class="offer"><span class="onum">0${k + 1}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></article>`).join("")}</div>
 </div></section>
 
 
@@ -643,7 +660,8 @@ ${top.length ? `<section class="sec" id="top"><div class="wrap">
  <div class="fine"><span>© FikirList</span><span>${upd ? "Son yenilənmə: " + esc(upd) : ""}</span></div>
 </div></footer>`;
 
-  ["pdf","dl"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", () => { try { window.print(); } catch (e) {} }); });
+  window.__pdf = { P, total, v30: sum("views30d"), upd, email, bio: D.bio || STATIC.bio };
+  ["pdf","dl"].forEach(id => { const b = document.getElementById(id); if (b) b.addEventListener("click", () => downloadPDF(b)); });
   const cm = document.getElementById("copyMail");
   cm.addEventListener("click", async () => { try { await navigator.clipboard.writeText(email); cm.textContent = "Kopyalandı ✓"; } catch (e) { cm.textContent = email; } setTimeout(() => { cm.textContent = "E-poçtu kopyala"; }, 2500); });
   countUp();
@@ -654,6 +672,39 @@ const STACK = V => `<div class="stk" aria-label="Son videolar"><div class="stk-t
  <div class="deck">${V.map((v, k) => `<a class="cd" href="https://www.youtube.com/shorts/${encodeURIComponent(v[0])}" target="_blank" rel="noopener" data-k="${k}" aria-label="${esc(v[1])}">
   <span class="im" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/hq720.jpg'),url('https://i.ytimg.com/vi/${encodeURIComponent(v[0])}/hqdefault.jpg')"></span></a>`).join("")}</div>
  <div class="stk-bar">${V.map((v, k) => `<button type="button" data-k="${k}" aria-label="Video ${k + 1}"><i></i></button>`).join("")}</div></div>`;
+
+function loadLib(src) { return new Promise((ok, no) => { if (window.html2pdf) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function downloadPDF(btn) {
+  const d = window.__pdf; if (!d) return;
+  const old = btn.innerHTML; btn.disabled = true; btn.textContent = "Hazırlanır…";
+  try {
+    await loadLib("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js");
+    const n = x => x === null || x === undefined ? "—" : String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    const el = document.createElement("div");
+    el.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;background:#fff;color:#111;font:13px/1.5 Inter,Arial,sans-serif;padding:48px 52px;box-sizing:border-box";
+    el.innerHTML = `
+     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:14px">
+      <div style="width:150px;fill:#111">${WORDMARK}</div><div style="font-size:11px;color:#666;text-align:right">MEDIA KIT${d.upd ? "<br>" + esc(d.upd) : ""}</div></div>
+     <h1 style="font:700 34px/1.05 'Inter Tight',Arial,sans-serif;letter-spacing:-.03em;margin:26px 0 10px">Hər şeydən bir fikir<span style="color:#e9b800">.</span></h1>
+     <p style="margin:0 0 22px;color:#444;max-width:600px">${esc(d.bio)}</p>
+     <div style="display:flex;gap:12px;margin-bottom:22px">
+      <div style="flex:1;background:#f5f5f2;border-radius:12px;padding:14px 16px"><div style="font-size:11px;color:#666">Ümumi izləyici</div><div style="font:700 28px 'Inter Tight',Arial">${n(d.total)}</div></div>
+      <div style="flex:1;background:#f5f5f2;border-radius:12px;padding:14px 16px"><div style="font-size:11px;color:#666">Son 30 gündə baxış</div><div style="font:700 28px 'Inter Tight',Arial">${n(d.v30)}</div></div></div>
+     <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:24px">
+      <tr style="text-align:left;color:#666;font-size:11px"><th style="padding:6px 0">Platforma</th><th>İzləyici</th><th>Engagement rate</th><th>Orta baxış</th><th>Ümumi baxış</th></tr>
+      ${d.P.map(p => `<tr style="border-top:1px solid #e5e5e0"><td style="padding:9px 0"><b>${esc(p.name)}</b> <span style="color:#888">${esc(p.handle)}</span></td><td><b>${n(p.followers)}</b></td><td>${pct(p.er)}</td><td>${n(p.avg)}</td><td>${n(p.totalViews)}</td></tr>`).join("")}</table>
+     <div style="font:700 15px 'Inter Tight',Arial;margin-bottom:8px">Ən çox izlənən videolar · Instagram</div>
+     ${STATIC.topIG.map((x, k) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #eee"><span>${k + 1}. ${esc(x[0])}</span><b>${n(x[1])}</b></div>`).join("")}
+     <div style="font:700 15px 'Inter Tight',Arial;margin:22px 0 8px">Əməkdaşlıq formatları</div>
+     ${STATIC.formats.map((x, k) => `<div style="padding:7px 0;border-top:1px solid #eee"><b>0${k + 1} · ${esc(x[0])}</b><div style="color:#555">${esc(x[1])}</div></div>`).join("")}
+     <div style="margin-top:24px;background:#111;color:#fff;border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;font-size:12.5px">
+      <span>E-poçt: <b>${esc(d.email)}</b></span><span>Instagram: <b>@fikirlist</b></span><span>fikirlist.github.io/mediakit</span></div>`;
+    document.body.appendChild(el);
+    await html2pdf().set({ margin: 0, filename: "FikirList-Mediakit.pdf", image: { type: "jpeg", quality: 0.95 }, html2canvas: { scale: 2, backgroundColor: "#ffffff" }, jsPDF: { unit: "px", format: [794, 1123], orientation: "portrait", hotfixes: ["px_scaling"] } }).from(el).save();
+    el.remove();
+  } catch (e) { try { window.print(); } catch (x) {} }
+  btn.disabled = false; btn.innerHTML = old;
+}
 
 function startStack() {
   const st = document.querySelector(".stk"); if (!st) return;

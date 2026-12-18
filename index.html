@@ -736,51 +736,55 @@ async function downloadPDF(btn) {
     const n = x => x === null || x === undefined ? "—" : String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
     const el = document.createElement("div");
     const wrap = document.createElement("div"); wrap.style.cssText = "position:fixed;left:-10000px;top:0;width:794px";
-    const Y = "#ffd21f", INK = "#111", MUTE = "#6b6b66", LINE = "#e7e6e1", BG2 = "#f6f5f1";
+    const Y = "#ffd21f", INK = "#111", MUTE = "#5f5e59", LINE = "#e7e6e1", BG2 = "#f6f5f1", TF = "'Inter Tight',Inter,Arial,sans-serif";
+    const logoPng = await new Promise(res => { const svg = WORDMARK.replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="384" fill="#f4f1ea" `); const im = new Image();
+      im.onload = () => { const c = document.createElement("canvas"); c.width = 1510; c.height = 384; c.getContext("2d").drawImage(im, 0, 0, 1510, 384); res(c.toDataURL("image/png")); };
+      im.onerror = () => res(""); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
     const ers = d.P.filter(p => p.er !== null && p.views30d), erA = ers.length ? ers.reduce((a, p) => a + p.er * p.views30d, 0) / ers.reduce((a, p) => a + p.views30d, 0) : null;
-    const H = (t, sub) => `<div style="display:flex;align-items:baseline;gap:12px;margin:0 0 14px"><div style="font:700 20px/1 'Inter Tight',Arial;letter-spacing:-.02em">${t}</div>${sub ? `<div style="font-size:11px;color:${MUTE}">${sub}</div>` : ""}</div>`;
+    const H = (t, sub) => `<div style="display:flex;align-items:baseline;gap:12px;margin:0 0 14px"><div style="font:700 21px/1.2 ${TF};letter-spacing:-.02em">${t}</div>${sub ? `<div style="font-size:11.5px;color:${MUTE}">${sub}</div>` : ""}</div>`;
     const card = p => { const amax = Math.max(1, ...p.ages.map(a => a[1]));
       return `<div style="flex:1;border:1px solid ${LINE};border-radius:14px;overflow:hidden;background:#fff">
        <div style="height:5px;background:${p.g}"></div>
-       <div style="padding:14px 16px 16px">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:${MUTE}"><b style="color:${INK};font-size:13px">${esc(p.name)}</b><span>${esc(p.handle)}</span></div>
-        <div style="font:700 30px/1 'Inter Tight',Arial;letter-spacing:-.03em;margin:12px 0 2px">${n(p.followers)}</div><div style="font-size:10.5px;color:${MUTE};margin-bottom:12px">${p.unit}</div>
-        ${[["Baxış · 30 gün", fmt(p.views30d)], ["Orta baxış", fmt(p.avg)], ["Engagement rate", pct(p.er)], ["Ümumi baxış", fmt(p.totalViews)]].map(m => `<div style="display:flex;justify-content:space-between;border-top:1px solid ${LINE};padding:6px 0;font-size:11.5px"><span style="color:${MUTE}">${m[0]}</span><b>${m[1]}</b></div>`).join("")}
-        ${p.gf !== null && p.gm !== null ? `<div style="margin-top:10px;font-size:10px;color:${MUTE}">Cins</div><div style="display:flex;height:6px;border-radius:3px;overflow:hidden;margin:4px 0"><div style="flex:${p.gm};background:#222"></div><div style="flex:${p.gf};background:${Y}"></div></div><div style="display:flex;justify-content:space-between;font-size:10.5px"><span>Kişi <b>${pct(p.gm)}</b></span><span>Qadın <b>${pct(p.gf)}</b></span></div>` : ""}
-        ${p.ages.length ? `<div style="margin-top:10px;font-size:10px;color:${MUTE};margin-bottom:4px">Yaş</div><div style="display:flex;gap:4px;align-items:flex-end;height:58px">${p.ages.map(a => `<div style="flex:1;text-align:center;font-size:8.5px;color:${MUTE}"><div style="font-weight:700;color:${INK}">${Math.round(a[1])}%</div><div style="height:${Math.max(3, a[1] / amax * 34)}px;background:${a[1] === amax ? Y : "#d9d8d2"};border-radius:3px;margin:2px 0"></div>${esc(a[0])}</div>`).join("")}</div>` : (p.gf === null ? `<div style="margin-top:12px;font-size:10.5px;color:${MUTE}">Auditoriya bölgüsü yenilənir</div>` : "")}
+       <div style="padding:14px 16px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:${MUTE}"><b style="color:${INK};font-size:14px">${esc(p.name)}</b><span>${esc(p.handle)}</span></div>
+        <div style="font:700 30px/1.15 ${TF};letter-spacing:-.02em;margin:10px 0 0">${n(p.followers)}</div><div style="font-size:11px;color:${MUTE};margin-bottom:10px">${p.unit}</div>
+        ${[["Baxış, son 30 gün", fmt(p.views30d)], ["Orta baxış", fmt(p.avg)], ["Engagement rate", pct(p.er)], ["Ümumi baxış", fmt(p.totalViews)]].map(m => `<div style="display:flex;justify-content:space-between;border-top:1px solid ${LINE};padding:5px 0;font-size:11.5px;line-height:1.4"><span style="color:${MUTE}">${m[0]}</span><b>${m[1]}</b></div>`).join("")}
+        ${p.gf !== null && p.gm !== null ? `<div style="margin-top:9px;font-size:10.5px;color:${MUTE}">Cins bölgüsü</div><div style="display:flex;height:7px;border-radius:4px;overflow:hidden;margin:5px 0"><div style="flex:${p.gm};background:#222"></div><div style="flex:${p.gf};background:${Y}"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;line-height:1.4"><span>Kişi <b>${pct(p.gm)}</b></span><span>Qadın <b>${pct(p.gf)}</b></span></div>` : ""}
+        ${p.ages.length ? `<div style="margin-top:9px;font-size:10.5px;color:${MUTE};margin-bottom:4px">Yaş bölgüsü</div><div style="display:flex;gap:3px;align-items:flex-end;height:64px">${p.ages.map(a => `<div style="flex:1;text-align:center;font-size:9.5px;line-height:1.3;color:${MUTE}"><div style="font-weight:700;color:${INK}">${Math.round(a[1])}%</div><div style="height:${Math.max(3, a[1] / amax * 30)}px;background:${a[1] === amax ? Y : "#d9d8d2"};border-radius:3px;margin:2px 1px"></div>${esc(a[0])}</div>`).join("")}</div>` : ""}
        </div></div>`; };
-    const page = (inner, dark) => `<div style="width:794px;height:1123px;box-sizing:border-box;position:relative;overflow:hidden;background:#fff;color:${INK};font:12.5px/1.5 Inter,Arial,sans-serif">${inner}</div>`;
-    const foot = k => `<div style="position:absolute;left:52px;right:52px;bottom:26px;display:flex;justify-content:space-between;font-size:10px;color:${MUTE};border-top:1px solid ${LINE};padding-top:10px"><span>FikirList · Media Kit${d.upd ? " · " + esc(d.upd) : ""}</span><span>fikirlist.github.io/mediakit</span><span>${k} / 2</span></div>`;
+    const page = inner => `<div style="width:794px;height:1123px;box-sizing:border-box;position:relative;overflow:hidden;background:#fff;color:${INK};font:12.5px/1.5 Inter,Arial,sans-serif">${inner}</div>`;
+    const foot = k => `<div style="position:absolute;left:52px;right:52px;bottom:24px;display:flex;justify-content:space-between;font-size:10.5px;line-height:1.4;color:${MUTE};border-top:1px solid ${LINE};padding-top:10px"><span>FikirList · Media Kit${d.upd ? " · " + esc(d.upd) : ""}</span><a href="https://fikirlist.github.io/mediakit/" style="color:${MUTE};text-decoration:none">fikirlist.github.io/mediakit</a><span>${k} / 2</span></div>`;
     el.style.cssText = "width:794px;background:#fff";
     el.innerHTML = page(`
-     <div style="background:#0b0b0a;color:#f4f1ea;padding:40px 52px 34px;position:relative">
-      <div style="display:flex;justify-content:space-between;align-items:center"><div style="width:150px;fill:#f4f1ea">${WORDMARK}</div><div style="font:600 10px Inter,Arial;letter-spacing:.18em;color:${Y}">MEDIA KIT${d.upd ? " · " + esc(d.upd).toUpperCase() : ""}</div></div>
-      <div style="font:700 52px/1 'Inter Tight',Arial;letter-spacing:-.045em;margin:34px 0 14px">Hər şeydən<br>bir fikir<span style="color:${Y}">.</span></div>
-      <div style="max-width:560px;color:#b9b5ac;font-size:12.5px;line-height:1.6">${esc(d.bio)}</div>
-      <div style="position:absolute;right:52px;bottom:34px;display:flex;gap:6px">${d.P.map(p => `<span style="width:26px;height:4px;border-radius:2px;background:${p.g}"></span>`).join("")}</div>
+     <div style="background:#0b0b0a;color:#f4f1ea;padding:38px 52px 34px;position:relative">
+      <div style="display:flex;justify-content:space-between;align-items:center">${logoPng ? `<img src="${logoPng}" style="width:150px;height:38px;display:block">` : `<b style="font:700 26px ${TF}">FikirList</b>`}<div style="font:600 10.5px/1.4 Inter,Arial;letter-spacing:.16em;color:${Y}">MEDIA KIT${d.upd ? " · " + esc(d.upd).toUpperCase() : ""}</div></div>
+      <div style="font:700 50px/1.08 ${TF};letter-spacing:-.035em;margin:30px 0 14px">Hər şeydən<br>bir fikir<span style="color:${Y}">.</span></div>
+      <div style="max-width:580px;color:#c4c0b7;font-size:12.5px;line-height:1.65">${esc(d.bio)}</div>
+      <div style="position:absolute;right:52px;bottom:36px;display:flex;gap:6px">${d.P.map(p => `<span style="width:26px;height:4px;border-radius:2px;background:${p.g}"></span>`).join("")}</div>
      </div>
-     <div style="padding:26px 52px 0">
-      <div style="display:flex;gap:12px;margin-bottom:26px">
-       ${[["Ümumi izləyici", n(d.total), "Instagram · TikTok · YouTube"], ["Son 30 gündə baxış", n(d.v30), "üç platforma üzrə"], ["Orta engagement rate", pct(erA), "baxışa görə çəkili"]].map((x, k) => `<div style="flex:1;background:${k ? BG2 : Y};border-radius:14px;padding:16px 18px"><div style="font-size:10.5px;color:${k ? MUTE : "#3d3300"}">${x[0]}</div><div style="font:700 30px/1.1 'Inter Tight',Arial;letter-spacing:-.03em;margin:6px 0 2px">${x[1]}</div><div style="font-size:10px;color:${k ? MUTE : "#5c4d00"}">${x[2]}</div></div>`).join("")}
+     <div style="padding:24px 52px 0">
+      <div style="display:flex;gap:12px;margin-bottom:22px">
+       ${[["Ümumi izləyici", n(d.total), "Instagram · TikTok · YouTube"], ["Son 30 gündə baxış", n(d.v30), "üç platforma üzrə"], ["Orta engagement rate", pct(erA), "baxış sayına görə çəkili"]].map((x, k) => `<div style="flex:1;background:${k ? BG2 : Y};border-radius:14px;padding:14px 18px"><div style="font-size:11px;line-height:1.4;color:${k ? MUTE : "#3d3300"}">${x[0]}</div><div style="font:700 30px/1.2 ${TF};letter-spacing:-.02em;margin:4px 0 2px">${x[1]}</div><div style="font-size:10.5px;line-height:1.4;color:${k ? MUTE : "#5c4d00"}">${x[2]}</div></div>`).join("")}
       </div>
       ${H("Platformalar üzrə", "izləyici, son 30 gün və auditoriya")}
       <div style="display:flex;gap:12px">${d.P.map(card).join("")}</div>
-      <div style="font-size:9.5px;color:${MUTE};margin-top:12px">Orta baxış və ER: son 30 gündə dərc olunan videolar üzrə. ER: reaksiyaların baxış sayına nisbəti. Mənbə: platformaların statistikası.</div>
-     </div>${foot(1)}`) + page(`
-     <div style="padding:44px 52px 0">
+      <div style="font-size:10px;line-height:1.45;color:${MUTE};margin:10px 0 20px">Orta baxış və ER son 30 gündə dərc olunan videolar üzrədir. ER: reaksiyaların baxış sayına nisbəti. Mənbə: platformaların rəsmi statistikası.</div>
       ${H("Ən çox izlənən videolar", "Instagram")}
-      <div style="display:flex;gap:12px;margin-bottom:30px">${STATIC.topIG.map((x, k) => `<div style="flex:1;border:1px solid ${LINE};border-radius:14px;overflow:hidden"><div style="height:118px;background:#222 url('https://i.ytimg.com/vi/${x[3]}/hqdefault.jpg') center/cover;position:relative"><span style="position:absolute;left:10px;top:10px;background:${Y};color:#111;font:700 11px Inter,Arial;border-radius:6px;padding:2px 7px">#${k + 1}</span></div><div style="padding:10px 12px 12px"><div style="font-weight:600;font-size:11.5px;line-height:1.35;height:31px;overflow:hidden">${esc(x[0])}</div><div style="font:700 18px 'Inter Tight',Arial;margin-top:6px">${n(x[1])} <span style="font:400 10.5px Inter,Arial;color:${MUTE}">baxış</span></div></div></div>`).join("")}</div>
+      <div style="display:flex;gap:12px">${STATIC.topIG.map((x, k) => `<a href="${esc(x[2])}" style="flex:1;display:flex;gap:10px;align-items:center;border:1px solid ${LINE};border-radius:12px;overflow:hidden;color:${INK};text-decoration:none"><div style="width:78px;height:78px;flex:none;background:#222 url('https://i.ytimg.com/vi/${x[3]}/hqdefault.jpg') center/cover"></div><div style="padding:6px 10px 6px 0"><div style="font:700 17px/1.2 ${TF}">${n(x[1])} <span style="font:400 10px Inter,Arial;color:${MUTE}">baxış</span></div><div style="font-size:10.5px;line-height:1.35;margin-top:3px">${esc(x[0])}</div></div></a>`).join("")}</div>
+     </div>${foot(1)}`) + page(`
+     <div style="padding:46px 52px 0">
       ${H("Nədən danışırıq", "rubrikalarımız")}
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">${STATIC.series.map(x => `<div style="width:calc(50% - 5px);box-sizing:border-box;background:${BG2};border-radius:12px;padding:11px 13px"><b style="font-size:12px">${esc(x[0])}</b><div style="color:#555;font-size:9.8px;line-height:1.45;margin-top:2px">${esc(x[1])}</div></div>`).join("")}</div>
-      ${H("Əməkdaşlıq formatları", "qiymət layihənin həcminə görə fərdi")}
-      ${STATIC.formats.map((x, k) => `<div style="display:flex;gap:16px;border-top:1px solid ${LINE};padding:12px 0"><div style="font:700 20px/1 'Inter Tight',Arial;color:#d4ad00;width:30px">0${k + 1}</div><div><b style="font-size:13px">${esc(x[0])}</b><div style="color:#555;font-size:11.5px;margin-top:2px">${esc(x[1])}</div></div></div>`).join("")}
-      <div style="margin-top:26px;background:#0b0b0a;color:#f4f1ea;border-radius:16px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center">
-       <div><div style="font:700 22px/1.1 'Inter Tight',Arial;letter-spacing:-.02em">Brendinizin hekayəsini<br>birlikdə danışaq<span style="color:${Y}">.</span></div></div>
-       <div style="text-align:right;font-size:12px;line-height:1.9"><div style="color:#9c988f;font-size:10px">E-poçt</div><b style="color:${Y}">${esc(d.email)}</b><div style="color:#9c988f;font-size:10px;margin-top:4px">Instagram</div><b>@fikirlist</b></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">${STATIC.series.map(x => `<div style="width:calc(50% - 5px);box-sizing:border-box;background:${BG2};border-radius:12px;padding:14px 16px"><div style="font:700 14px/1.3 ${TF}">${esc(x[0])}</div><div style="color:#444;font-size:11.5px;line-height:1.55;margin-top:5px">${esc(x[1])}</div></div>`).join("")}</div>
+      ${H("Əməkdaşlıq formatları", "qiymət layihənin həcminə görə fərdi müəyyən olunur")}
+      ${STATIC.formats.map((x, k) => `<div style="display:flex;gap:16px;align-items:flex-start;border-top:1px solid ${LINE};padding:13px 0"><div style="font:700 20px/1.2 ${TF};color:#c99f00;width:30px;flex:none">0${k + 1}</div><div><div style="font:700 14px/1.3 ${TF}">${esc(x[0])}</div><div style="color:#444;font-size:12px;line-height:1.55;margin-top:3px">${esc(x[1])}</div></div></div>`).join("")}
+      <div style="margin-top:26px;background:#0b0b0a;color:#f4f1ea;border-radius:16px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center">
+       <div><div style="font:700 24px/1.2 ${TF};letter-spacing:-.02em">Brendinizin hekayəsini<br>birlikdə danışaq<span style="color:${Y}">.</span></div><div style="font-size:11.5px;color:#a39f96;margin-top:8px">Formatı və qiyməti layihəyə görə birlikdə müəyyən edirik.</div></div>
+       <div style="text-align:right;font-size:12.5px;line-height:1.5"><div style="color:#9c988f;font-size:10.5px">E-poçt</div><a href="mailto:${esc(d.email)}" style="color:${Y};font-weight:700;text-decoration:none">${esc(d.email)}</a><div style="color:#9c988f;font-size:10.5px;margin-top:8px">Instagram</div><a href="https://www.instagram.com/fikirlist/" style="color:#f4f1ea;font-weight:700;text-decoration:none">@fikirlist</a><div style="color:#9c988f;font-size:10.5px;margin-top:8px">Onlayn mediakit</div><a href="https://fikirlist.github.io/mediakit/" style="color:#f4f1ea;font-weight:700;text-decoration:none">fikirlist.github.io/mediakit</a></div>
       </div>
      </div>${foot(2)}`);
     wrap.appendChild(el); document.body.appendChild(wrap);
-    await html2pdf().set({ margin: 0, filename: "FikirList-Mediakit.pdf", image: { type: "jpeg", quality: 0.95 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" }, jsPDF: { unit: "px", format: [794, 1123], orientation: "portrait", hotfixes: ["px_scaling"] } }).from(el).save();
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await html2pdf().set({ margin: 0, filename: "FikirList-Mediakit.pdf", enableLinks: true, image: { type: "jpeg", quality: 0.97 }, html2canvas: { scale: 3, useCORS: true, backgroundColor: "#ffffff", letterRendering: true }, jsPDF: { unit: "px", format: [794, 1123], orientation: "portrait", hotfixes: ["px_scaling"], compress: true } }).from(el).save();
     wrap.remove();
   } catch (e) { try { window.print(); } catch (x) {} }
   btn.disabled = false; btn.innerHTML = old;

@@ -418,10 +418,19 @@ footer::before{content:"";position:absolute;left:50%;top:0;transform:translateX(
 .agc span{font-size:10px;color:var(--mute);white-space:nowrap}
 .nod{margin:auto 0 0;font-size:12px;color:var(--mute)}
 .tpx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line);gap:1px}
-.tp{background:var(--s1);padding:20px 22px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:start;align-content:start}.tp svg{grid-row:span 2}
-.tp svg{width:18px;height:18px;color:#111;padding:8px;border-radius:10px;background:var(--y);box-sizing:content-box}
-.tp h3{font-size:16px;letter-spacing:-.02em;margin:6px 0 4px}
-.tp p{margin:0;color:var(--soft);font-size:13.5px;line-height:1.5}
+.tp{background:var(--s1);padding:26px 28px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;align-content:start;transition:background .3s}
+.tp:hover{background:var(--s2)}
+.ti{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 12px 26px -14px var(--a),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ti svg{width:24px;height:24px;color:#fff;overflow:visible}
+.tp:nth-child(1) .ti svg{color:#1a1200}
+.tp:hover .ti{transform:translateY(-3px) rotate(-6deg)}
+.ti .orb{transform-origin:12px 12px;animation:orb 14s linear infinite}
+.ti .crack{stroke:#ffe27a;stroke-width:1.9}
+@keyframes orb{to{transform:rotate(360deg)}}
+.tp h3{font:600 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:4px 0 10px}
+.tp p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.72;max-width:58ch}
+.tp p b{color:var(--ink);font-weight:500}
+@media(prefers-reduced-motion:reduce){.ti .orb{animation:none}}
 @media(max-width:980px){.pcs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.tpx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.tpx{grid-template-columns:minmax(0,1fr)}}
@@ -663,7 +672,8 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
 
 <section class="sec" id="topics"><div class="wrap">
  <div class="head"><h2>Nədən danışırıq</h2><p>Hər silsilə bir sualla başlayır. Cavabı birlikdə axtarırıq.</p></div>
- <div class="tpx">${STATIC.series.map(s => `<div class="tp">${ICON[s[2]]}<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("")}</div>
+ <div class="tpx">${STATIC.series.map((s, k) => { const m = String(s[1]).match(/^(.+?[.?!])\s+([\s\S]*)$/) || [0, s[1], ""];
+  return `<div class="tp" style="--a:${TOPIC[k][0]};--b:${TOPIC[k][1]}"><span class="ti">${TOPIC[k][2]}</span><div><h3>${esc(s[0])}</h3><p><b>${esc(m[1])}</b> ${esc(m[2])}</p></div></div>`; }).join("")}</div>
 </div></section>
 
 <section class="sec offer-sec" id="offer"><div class="wrap">
@@ -704,6 +714,13 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
   countUp();
   startStack();
 }
+
+const TOPIC = [
+  ["#ffd21f", "#ff9a1f", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 8h18M3 16h18M7 4v4M12 4v4M17 4v4M7 16v4M12 16v4M17 16v4"/><circle cx="12" cy="11" r="1.6"/><path d="M9.6 14.6c.5-1 1.4-1.6 2.4-1.6s1.9.6 2.4 1.6"/></svg>`],
+  ["#2ee6a8", "#14a3c7", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h6A2.5 2.5 0 0 1 15 6.5v3a2.5 2.5 0 0 1-2.5 2.5H9l-3 2.5V12h0a2.5 2.5 0 0 1-2-2.45z"/><path d="M15 9h2.5A2.5 2.5 0 0 1 20 11.5v3a2.5 2.5 0 0 1-2 2.45V19.5L15 17h-2.5a2.5 2.5 0 0 1-2.5-2.5V14"/><path d="M7.5 8h4M13.5 14.5h3"/></svg>`],
+  ["#b07cff", "#ff5fa2", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 20h6"/><path class="crack" d="M8 11l1.6 2.4-1.2 1.8 1.8 2.3M15.5 11l-1.3 2 1.5 2.2"/><path d="M12 3.5c1.6 1.3 1.6 3.2 0 4.5M8.5 5c1 .8 1 2 0 2.8M15.5 5c1 .8 1 2 0 2.8"/></svg>`],
+  ["#4f8cff", "#25d9f4", `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><g class="orb"><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></g></svg>`]
+];
 
 const STACK = V => `<div class="stk" aria-label="Son videolar"><div class="stk-top"><span class="live"></span>Bu həftənin videoları</div>
  <div class="deck">${V.map((v, k) => `<a class="cd" href="https://www.youtube.com/shorts/${encodeURIComponent(v[0])}" target="_blank" rel="noopener" data-k="${k}" aria-label="${esc(v[1])}">

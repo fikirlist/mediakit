@@ -417,12 +417,13 @@ footer::before{content:"";position:absolute;left:50%;top:0;transform:translateX(
 .agc em{font-style:normal;font-size:10px;color:var(--soft)}.agc li.top em{color:var(--ink);font-weight:600}
 .agc span{font-size:10px;color:var(--mute);white-space:nowrap}
 .nod{margin:auto 0 0;font-size:12px;color:var(--mute)}
-.tpx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line);gap:1px}
-.tp{background:var(--s1);padding:18px 18px 20px}
+.tpx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line);gap:1px}
+.tp{background:var(--s1);padding:20px 22px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:start}.tp svg{grid-row:span 2}
 .tp svg{width:18px;height:18px;color:#111;padding:8px;border-radius:10px;background:var(--y);box-sizing:content-box}
-.tp h3{font-size:16px;letter-spacing:-.02em;margin:12px 0 4px}
+.tp h3{font-size:16px;letter-spacing:-.02em;margin:6px 0 4px}
 .tp p{margin:0;color:var(--soft);font-size:13.5px;line-height:1.5}
-@media(max-width:980px){.pcs{grid-template-columns:minmax(0,1fr)}.tpx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.pcs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.tpx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.tpx{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -449,10 +450,10 @@ const STATIC = {
     { id:"yt", name:"YouTube", c:"var(--yt)", g:"#ff0000", handle:"@fikirlistchannel", url:"https://www.youtube.com/@fikirlistchannel", unit:"abunəçi" }
   ],
   series: [
-    ["ESKİZ","Hamının tanıdığı, amma hekayəsini az adamın bildiyi insanların bir dəqiqəlik portreti.","eskiz"],
-    ["Biz Kimik?","Azərbaycanın xalqları və icmaları: öz dili, adəti və hekayəsi ilə.","globe"],
-    ["Psixologiya və həyat","Başqa mədəniyyətlərin yaxşı yaşamaq haqqında tapdığı sadə həqiqətlər.","kintsugi"],
-    ["Elm və trendlər","Hamının danışdığı mövzu necə başladı və sabahımıza necə təsir edəcək.","spark"]
+    ["ESKİZ","Hamının tanıdığı, amma hekayəsini az adamın bildiyi insanlar. Bir fotodan, bir xatirədən və ya bir-birinə zidd iki hekayədən başlayıb onların portretini çəkirik. Arxiv sənədlərinə və etibarlı mənbələrə söykənərək bir ömrü bir dəqiqəlik kino dilində danışırıq.","eskiz"],
+    ["Biz Kimik?","Eyni sözü fərqli deyir, eyni bayramı fərqli keçiririk. Azərbaycanın müxtəlif bölgələrində fərqli dillər danışılır, adətlər yaşadılır, bayramlar qeyd olunur. Bəs bir-birimizi nə qədər tanıyırıq? Bu seriyada ölkəmizin xalqlarını və icmalarını onların öz hekayələri, dili və gündəlik həyatı ilə tanıdırıq. Animasiya dili isə mövzunu hər yaşdan izləyici üçün səmimi və əyləncəli edir.","globe"],
+    ["Psixologiya və həyat fəlsəfəsi","Kintsugidən dolce far nienteyə qədər, başqa mədəniyyətlərin daha yaxşı yaşamaq haqqında tapdığı sadə həqiqətlər, bugünkü həyatımızın dilində. Hər videoda bir anlayışın arxasındakı psixologiyanı açırıq ki, izləyici öz gündəliyinə bir az fərqli baxsın.","kintsugi"],
+    ["Elm, texnologiya və trendlər","Hamının danışdığı mövzunun necə başladığını və sabahımıza necə təsir edəcəyini qısa və aydın danışırıq. Mürəkkəb mövzuları sadələşdirmədən, hər kəsin anlayacağı dildə izah edir, trendin səs-küyündən kənarda onun əsl mənasını göstəririk.","spark"]
   ],
   formats: [
     ["Videoya brend inteqrasiyası","Brendiniz hekayənin içində yer alır. Mövzuya uyğun gəldikdə, izləyicinin təbii qəbul edəcəyi şəkildə.","insert"],
@@ -656,17 +657,12 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
  <p class="note2">Engagement rate: bəyənmə, şərh və digər reaksiyaların baxış sayına nisbəti. Orta baxış: son 30 gündə dərc olunan videoların orta baxışı.</p>
 </div></section>
 
-<section class="sec" id="top"><div class="wrap">
- <div class="head"><div><h2>Ən çox izlənən videolar</h2><p class="sub">Instagram-da auditoriyanın ən çox seçdiyi hekayələr</p></div></div>
- <div class="tops">${STATIC.topIG.map((x, k) => `<a class="topv" href="${esc(x[2])}" target="_blank" rel="noopener"><span class="im" style="background-image:url('https://i.ytimg.com/vi/${x[3]}/hq720.jpg'),url('https://i.ytimg.com/vi/${x[3]}/hqdefault.jpg')"><span class="rk">#${k + 1}</span></span>
-  <span class="tx"><h3>${esc(x[0])}</h3><span class="vw"><b>${fmt(x[1])}</b>baxış · Instagram</span></span></a>`).join("")}</div>
-</div></section>
 
 
 
 
 <section class="sec" id="topics"><div class="wrap">
- <div class="head"><h2>Nədən danışırıq</h2><p>Hər silsilə bir sualla başlayır.</p></div>
+ <div class="head"><h2>Nədən danışırıq</h2><p>Hər silsilə bir sualla başlayır. Cavabı birlikdə axtarırıq.</p></div>
  <div class="tpx">${STATIC.series.map(s => `<div class="tp">${ICON[s[2]]}<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("")}</div>
 </div></section>
 
@@ -679,7 +675,11 @@ ${demo ? `<div class="notice">Nümunə rəqəmlər göstərilir. Real rəqəmlə
  <div class="offers">${STATIC.formats.map((x, k) => `<article class="offer"><span class="onum">0${k + 1}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></article>`).join("")}</div>
 </div></section>
 
-
+<section class="sec" id="top"><div class="wrap">
+ <div class="head"><div><h2>Ən çox izlənən videolar</h2><p class="sub">Instagram-da auditoriyanın ən çox seçdiyi hekayələr</p></div></div>
+ <div class="tops">${STATIC.topIG.map((x, k) => `<a class="topv" href="${esc(x[2])}" target="_blank" rel="noopener"><span class="im" style="background-image:url('https://i.ytimg.com/vi/${x[3]}/hq720.jpg'),url('https://i.ytimg.com/vi/${x[3]}/hqdefault.jpg')"><span class="rk">#${k + 1}</span></span>
+  <span class="tx"><h3>${esc(x[0])}</h3><span class="vw"><b>${fmt(x[1])}</b>baxış · Instagram</span></span></a>`).join("")}</div>
+</div></section>
 
 <footer id="contact"><div class="wrap">
  <div class="close">
@@ -754,7 +754,7 @@ async function downloadPDF(btn) {
       ${H("Ən çox izlənən videolar", "Instagram")}
       <div style="display:flex;gap:12px;margin-bottom:30px">${STATIC.topIG.map((x, k) => `<div style="flex:1;border:1px solid ${LINE};border-radius:14px;overflow:hidden"><div style="height:118px;background:#222 url('https://i.ytimg.com/vi/${x[3]}/hqdefault.jpg') center/cover;position:relative"><span style="position:absolute;left:10px;top:10px;background:${Y};color:#111;font:700 11px Inter,Arial;border-radius:6px;padding:2px 7px">#${k + 1}</span></div><div style="padding:10px 12px 12px"><div style="font-weight:600;font-size:11.5px;line-height:1.35;height:31px;overflow:hidden">${esc(x[0])}</div><div style="font:700 18px 'Inter Tight',Arial;margin-top:6px">${n(x[1])} <span style="font:400 10.5px Inter,Arial;color:${MUTE}">baxış</span></div></div></div>`).join("")}</div>
       ${H("Nədən danışırıq", "rubrikalarımız")}
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">${STATIC.series.map(x => `<div style="width:calc(50% - 5px);box-sizing:border-box;background:${BG2};border-radius:12px;padding:12px 14px"><b style="font-size:12.5px">${esc(x[0])}</b><div style="color:#555;font-size:11px;margin-top:2px">${esc(x[1])}</div></div>`).join("")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px">${STATIC.series.map(x => `<div style="width:calc(50% - 5px);box-sizing:border-box;background:${BG2};border-radius:12px;padding:11px 13px"><b style="font-size:12px">${esc(x[0])}</b><div style="color:#555;font-size:9.8px;line-height:1.45;margin-top:2px">${esc(x[1])}</div></div>`).join("")}</div>
       ${H("Əməkdaşlıq formatları", "qiymət layihənin həcminə görə fərdi")}
       ${STATIC.formats.map((x, k) => `<div style="display:flex;gap:16px;border-top:1px solid ${LINE};padding:12px 0"><div style="font:700 20px/1 'Inter Tight',Arial;color:#d4ad00;width:30px">0${k + 1}</div><div><b style="font-size:13px">${esc(x[0])}</b><div style="color:#555;font-size:11.5px;margin-top:2px">${esc(x[1])}</div></div></div>`).join("")}
       <div style="margin-top:26px;background:#0b0b0a;color:#f4f1ea;border-radius:16px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center">
